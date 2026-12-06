@@ -41,7 +41,7 @@ flowchart TD
     H -->|No| I[Add row to Internship Jobs table, status = New]
 ```
 
-![Zap overview](screenshots/01-zap-overview.png)
+![Zap overview](01-zap-overview.png)
 
 | Step | What it does |
 |---|---|
@@ -59,22 +59,22 @@ flowchart TD
 **1. A separate inbox for privacy.**
 Connecting Gmail to an automation tool gives it access to the whole inbox. Rather than expose my personal email, I set up a Gmail filter that forwards *only* Jobright alerts to a separate account, and connected that account instead.
 
-![Gmail forwarding filter](screenshots/07-gmail-forwarding-filter.png)
+![Gmail forwarding filter](07-gmail-forwarding-filter.png)
 
 **2. Duplicate check on the job link.**
 The same role shows up in several alerts. The job link is the one field that's unique per posting, so the tracker matches on it and skips anything already saved.
 
-![Duplicate check](screenshots/06-duplicate-check.png)
+![Duplicate check](06-duplicate-check.png)
 
 **3. Fixing a filter that was too loose.**
 My first filter accepted any title containing "PM" or "program". Because matching ignores capital letters, "pm" also matched words like "equi**pm**ent" and "develo**pm**ent", and "program" matched "programming". I replaced the short keywords with phrases ("project manag", "program manag") so only the right roles get through.
 
-![Filter fix](screenshots/04-filter-fix.png)
+![Filter fix](04-filter-fix.png)
 
 **4. Data shaped for the tracker, not the email.**
 The AI originally returned match scores as "79%", which a number column rejects. I changed the prompt to return plain numbers. I also switched the job description column to long text, because the default 255-character limit would have cut off almost every description.
 
-![AI extraction output](screenshots/03-ai-extraction-output.png)
+![AI extraction output](03-ai-extraction-output.png)
 
 **5. Honest resume scores (for Part 2).**
 The plan is to tailor my resume to each role and aim for a high match. The AI is instructed to reword and reorder only what I've actually done, never to add skills or experience. If a role needs something I don't have, I'd rather see an honest lower score than walk into an interview defending a line I can't back up.
@@ -117,18 +117,16 @@ The plan is to tailor my resume to each role and aim for a high match. The AI is
 
 ```
 README.md
-prompts/
-  job-extraction-prompt.md
-screenshots/
-  01-zap-overview.png
-  02-ai-extraction-prompt.png
-  03-ai-extraction-output.png
-  04-filter-fix.png
-  05-table-columns.png
-  06-duplicate-check.png
-  07-gmail-forwarding-filter.png
-  08-zap-live.png
-  09-long-text-field.png
+job-extraction-prompt.md        # AI prompt used in Step 2, and why
+01-zap-overview.png
+02-ai-extraction-prompt.png
+03-ai-extraction-output.png
+04-filter-fix.png
+05-table-columns.png
+06-duplicate-check.png
+07-gmail-forwarding-filter.png
+08-zap-live.png
+09-long-text-field.png
 ```
 
 Personal details (email addresses, folder names, job tracking links) are blurred in all screenshots.
